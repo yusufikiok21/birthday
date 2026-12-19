@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeynep'in Doğum Günü ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#fff;text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);
+min-height:100vh;display:grid;place-items:center;padding:20px}
+main{width:min(100%,600px);padding:30px 20px;
+background:#ffffff24;border:1px solid #ffffff55;border-radius:25px;
+backdrop-filter:blur(12px);box-shadow:0 15px 40px #63254c44}
+h1{font-size:clamp(30px,8vw,48px)}
+p{font-size:18px;line-height:1.6}
+button{border:0;border-radius:30px;padding:15px 24px;
+background:#fff;color:#d34e83;font-size:16px;font-weight:bold;
+margin:10px;cursor:pointer}
+.hidden{display:none}
+#balloons{font-size:35px;animation:float 2s infinite alternate}
+@keyframes float{to{transform:translateY(-15px)}}
+#gift{font-size:100px;cursor:pointer;animation:float 1.5s infinite alternate}
+</style>
+</head>
+<body>
+<main>
+<section id="welcome">
+<div id="balloons">🎈 🎂 🎈 🎉 🎈</div>
+<h1>İyi ki doğdun Zeynep, nice yaşlara! ❤️</h1>
+<p>Bugün senin günün! Senin için küçük bir sürpriz hazırladım. Hazır mısın?</p>
+<button onclick="show('letter')">SÜRPRİZLERE BAŞLA ✨</button>
+</section>
+
+<section id="letter" class="hidden">
+<h1>💌 Sana küçük bir not</h1>
+<p>Bugün senin için sıradan bir gün değil. Senin için küçük bir macera hazırladım. Birkaç oyun, birkaç sürpriz ve sonunda seni bekleyen özel bir ödül var. Bakalım bütün görevleri tamamlayabilecek misin? 😄</p>
+<button onclick="show('games')">MACERAYA BAŞLA 🎮</button>
+</section>
+
+<section id="games" class="hidden">
+<h1>🎮 OYUN ZAMANI!</h1>
+<p>Birbirinden eğlenceli 6 oyun seni bekliyor!</p>
+<div id="gamearea"></div>
+</section>
+
+<section id="reward" class="hidden">
+<h1>🎁 Özel ödülün</h1>
+<div id="gift" onclick="openGift()">🎁</div>
+<p id="note" class="hidden">2 Şubat</p>
+</section>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+const games=[
+{name:"Pac-Man",emoji:"👾",desc:"Noktaları topla!"},
+{name:"Hafıza Oyunu",emoji:"🧠",desc:"Eşleşen kartları bul!"},
+{name:"Köstebek",emoji:"🐹",desc:"20 köstebeğe dokun!"},
+{name:"Flappy Bird",emoji:"🐦",desc:"10 engeli geç!"},
+{name:"Dino Oyunu",emoji:"🦖",desc:"10 kaktüsü aş!"},
+{name:"Platform Macerası",emoji:"🏃",desc:"Bölümün sonuna ulaş!"}
+];
+let current=0;
+function renderGame(){
+let g=games[current];
+document.getElementById('gamearea').innerHTML=
+`<h2>${current+1}/6 — ${g.emoji} ${g.name}</h2>
+<p>${g.desc}</p>
+<p>Bu oyun sıradaki geliştirme aşamasında eklenecek.</p>
+<button onclick="nextGame()">SONRAKİ OYUN →</button>`;
+}
+function nextGame(){
+current++;
+if(current>=6)show('reward');
+else renderGame();
+}
+function openGift(){
+document.getElementById('gift').classList.add('hidden');
+document.getElementById('note').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
