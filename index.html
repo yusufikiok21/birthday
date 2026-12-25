@@ -6,72 +6,410 @@
 <title>Zeynep'e Sürpriz 🎂</title>
 <style>
 :root{--pink:#ff5fa2;--purple:#7657ff;--ink:#27213d}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#ffe1ee,#e7e3ff);color:var(--ink);min-height:100vh}
-main{max-width:900px;margin:auto;padding:22px 16px 50px}.panel{background:#ffffffed;border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 12px 35px #5c397322;margin:18px auto}
-h1{font-size:clamp(2rem,7vw,3.6rem);margin:10px 0;color:#e83f8d}h2{margin:8px 0 18px}p{line-height:1.6}.muted{color:#746d85}
-button{border:0;border-radius:999px;padding:13px 22px;margin:7px;background:linear-gradient(90deg,var(--pink),var(--purple));color:white;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 5px 14px #8b5aa344}button:disabled{opacity:.45;cursor:not-allowed}
-.hidden{display:none!important}.big{font-size:4rem}.note{background:#fff7c9;border:2px dashed #f2bf45;border-radius:18px;padding:18px;margin:20px auto;max-width:540px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#ffe1ee,#e7e3ff);color:var(--ink);min-height:100vh}
+main{max-width:900px;margin:auto;padding:22px 16px 50px}
+.panel{background:#ffffffed;border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 12px 35px #5c397322;margin:18px auto}
+h1{font-size:clamp(2rem,7vw,3.6rem);margin:10px 0;color:#e83f8d}
+h2{margin:8px 0 18px}p{line-height:1.6}.muted{color:#746d85}
+button,.button-link{display:inline-block;border:0;border-radius:999px;padding:12px 19px;margin:6px;background:linear-gradient(90deg,var(--pink),var(--purple));color:white;font-weight:800;font-size:1rem;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 5px 14px #8b5aa344}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}.big{font-size:4rem}
+.note{background:#fff7c9;border:2px dashed #f2bf45;border-radius:18px;padding:18px;margin:20px auto;max-width:540px}
 .gamebox{max-width:700px;margin:15px auto;background:#fff;border-radius:22px;padding:18px;min-height:290px}
 .gamehead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 #playArea{min-height:220px;margin-top:15px;border-radius:16px;background:#f5f2ff;padding:12px;position:relative;overflow:hidden}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:8px;max-width:440px;margin:15px auto}
-.memory-card{height:68px;border-radius:12px;background:#7c64ef;color:white;font-size:1.7rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:15px auto}
+.memory-card{height:68px;border-radius:12px;background:#7c64ef;color:white;font-size:1.7rem;padding:5px}
 .memory-card.open,.memory-card.matched{background:#ffe0ef;color:#542d50}
 .mole-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:18px auto}
-.hole{height:65px;border-radius:50%;background:#d8c7ff;font-size:1.8rem}
-canvas{display:block;max-width:100%;margin:8px auto;background:#c9f3ff;border-radius:14px;touch-action:manipulation}
-.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.hole{height:65px;border-radius:50%;background:#d8c7ff;font-size:1.8rem;padding:5px}
+canvas{display:block;width:min(100%,360px);height:auto;margin:8px auto;background:#c9f3ff;border-radius:14px;touch-action:manipulation}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.controls button{min-width:48px}
 #platform{background:linear-gradient(#9be7ff 0 70%,#70c66b 70%);touch-action:none}
 .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;text-align:left}
 .catalog article{background:#fff1f7;border-radius:17px;padding:16px}
 footer{text-align:center;color:#746d85;font-size:.85rem;margin-top:22px}
+.outcome-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:180px;padding:22px 14px;text-align:center;background:linear-gradient(135deg,#fff1f7,#eeeaff);border:2px solid #ead7ff;border-radius:18px;color:#302545}.outcome-icon{font-size:3.2rem;line-height:1.1}.outcome-heading{font-size:clamp(1.25rem,5vw,1.7rem);font-weight:950;margin:0;color:#7657ff}.outcome-copy{font-size:1rem;font-weight:650;margin:0;overflow-wrap:anywhere}.result-card{max-width:520px;margin:16px auto 8px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#fff2f8,#f0edff);border:2px solid #f4d6eb;animation:pop .35s ease-out}
+.cat-sticker{font-size:4.3rem;line-height:1.2;animation:bob 1.3s ease-in-out infinite}
+.result-title{font-size:1.25rem;font-weight:900;margin:7px 0 2px}
+.result-message{margin:4px 0;color:#645b76}
+.rarity{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:#fff;color:#7657ff}
+.code-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.code-text{font-weight:900;font-size:clamp(1rem,3vw,1.25rem);overflow-wrap:anywhere}
+.copy-btn{padding:9px 14px;margin:0}
+@keyframes pop{from{transform:scale(.88);opacity:.3}to{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:420px){.panel{padding:22px 14px}.gamebox{padding:12px}.memory-card{height:58px;font-size:1.4rem}.hole{height:58px}}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <section id="welcome" class="panel">
-<div class="big">🎈🎂🎈</div><h1>İyi ki doğdun Zeynep, nice yaşlara! ❤️</h1>
-<p>Bugün senin için küçük sürprizler hazırladım.</p><button onclick="show('letter')">SÜRPRİZLERE BAŞLA ✨</button>
+  <div class="big">🎈🎂🎈</div><h1>İyi ki doğdun Zeynep, nice yaşlara! ❤️</h1>
+  <p>Bugün senin için küçük sürprizler hazırladım.</p>
+  <button id="welcomeButton" type="button">SÜRPRİZLERE BAŞLA ✨</button>
 </section>
-<section id="letter" class="panel hidden"><div class="big">💌</div><h2>Sana küçük bir not...</h2>
-<div class="note">Bugün senin için sıradan bir gün değil. Senin için küçük bir macera hazırladım. Birkaç oyun, birkaç sürpriz ve sonunda seni bekleyen özel bir ödül var. Bakalım bütün görevleri tamamlayabilecek misin? 😄</div>
-<button onclick="startSequence()">MACERAYA BAŞLA 🎮</button></section>
+
+<section id="letter" class="panel hidden">
+  <div class="big">💌</div><h2>Sana küçük bir not...</h2>
+  <div class="note">Bugün senin için sıradan bir gün değil. Senin için küçük bir macera hazırladım. Birkaç oyun, birkaç sürpriz ve sonunda seni bekleyen özel bir ödül var. Bakalım bütün görevleri tamamlayabilecek misin? 😄</div>
+  <button id="startGameButton" type="button">MACERAYA BAŞLA 🎮</button>
+</section>
+
 <section id="gameScreen" class="panel hidden">
-<h2 id="gameTitle">OYUN ZAMANI 🎮</h2><p id="gameDesc" class="muted"></p>
-<div class="gamebox"><div class="gamehead"><strong id="gameName"></strong><strong id="score">0</strong></div><div id="playArea"></div>
-<div class="controls"><button id="actionBtn" class="hidden"></button><button id="nextBtn" class="hidden">SONRAKİ OYUN ➜</button></div></div>
-<p class="muted" id="progress"></p>
+  <h2 id="gameTitle">OYUN ZAMANI 🎮</h2><p id="gameDesc" class="muted"></p>
+  <div class="gamebox">
+    <div class="gamehead"><strong id="gameName"></strong><strong id="score">0</strong></div>
+    <div id="playArea"></div>
+    <div id="resultCard" class="result-card hidden" aria-live="polite">
+      <div id="catSticker" class="cat-sticker">🐱</div>
+      <div id="catRarity" class="rarity">NORMAL</div>
+      <div id="catTitle" class="result-title">Harika!</div>
+      <p id="catMessage" class="result-message"></p>
+    </div>
+    <div class="controls">
+      <button id="actionBtn" class="hidden"></button>
+      <button id="retryBtn" class="hidden">TEKRAR DENE ↻</button>
+      <button id="nextBtn" class="hidden">SONRAKİ OYUN ➜</button>
+      <button id="catalogBackBtn" class="hidden" onclick="showCatalog()">OYUN SEÇİM EKRANINA DÖN ↩</button>
+    </div>
+  </div>
+  <p class="muted" id="progress"></p>
 </section>
-<section id="question" class="panel hidden"><h2>EĞLENDİN Mİ? 🥳</h2><p>Umarım güzel vakit geçirmişsindir!</p>
-<button onclick="happy()">EVET 😄</button><button onclick="notHappy()">HAYIR 🙃</button><div id="answer"></div></section>
-<section id="reward" class="panel hidden"><div class="big" id="gift">🎁</div><h2>Senin için küçük bir ödül!</h2><button onclick="openGift()">HEDİYEYİ AÇ 🎀</button><div id="dateNote" class="note hidden">2 Şubat</div>
-<button id="replayButton" class="hidden" onclick="showCatalog()">OYNAMAYA DEVAM ET Mİ İSTERSİN? 🎮</button></section>
+
+<section id="question" class="panel hidden">
+  <h2>EĞLENDİN Mİ? 🥳</h2><p>Umarım güzel vakit geçirmişsindir!</p>
+  <button onclick="happy()">EVET 😄</button><button onclick="notHappy()">HAYIR 🙃</button><div id="answer"></div>
+</section>
+
+<section id="reward" class="panel hidden">
+  <div class="big" id="gift">🎁</div><h2>Senin için küçük bir ödül!</h2>
+  <button onclick="openGift()">HEDİYEYİ AÇ 🎀</button>
+  <div id="dateNote" class="note hidden">
+    <p class="muted">ÖZEL KODUN</p>
+    <div class="code-row">
+      <span class="code-text" id="secretCode">KOD: sucukluyumurtaseverim</span>
+      <button class="copy-btn" onclick="copyCode()">📋 KOPYALA</button>
+    </div>
+    <h3>Bunu bana mesaj at 💌</h3>
+    <p id="copyStatus" class="muted" aria-live="polite"></p>
+  </div>
+  <button id="replayButton" class="hidden" onclick="showCatalog()">OYNAMAYA DEVAM ET Mİ İSTERSİN? 🎮</button>
+</section>
+
 <section id="catalogScreen" class="panel hidden"><h2>OYUN KATALOĞU 🎮</h2><div class="catalog" id="catalog"></div></section>
 <footer>Senin için hazırlandı ❤️</footer>
 </main>
+
 <script>
 const games=[
-{name:"Pac-Man",desc:"Bütün noktaları topla!",how:"Labirentteki tüm noktaları toplamak için yön tuşlarını kullan.",type:"pac"},
-{name:"Memory",desc:"Bütün eşleşen kartları bul!",how:"Kartlara dokun ve aynı iki resmi eşleştir.",type:"memory"},
-{name:"Köstebek Yakala",desc:"20 köstebeği yakala!",how:"Beliren köstebeklere hızlıca dokun.",type:"mole"},
-{name:"Flappy Bird",desc:"10 boruyu geç!",how:"Ekrana dokunarak kuşu yukarı uçur. Boşluk tuşu da çalışır.",type:"flappy"},
-{name:"Dino",desc:"10 kaktüsün üzerinden atla!",how:"Boşluk tuşuna veya ZIPLA düğmesine bas.",type:"dino"},
-{name:"Macera Dünyası",desc:"Platformları aş ve hedefe ulaş!",how:"Sağa-sola hareket et, zıpla ve bayrağa ulaş.",type:"platform"}
+ {name:"Pac-Man",desc:"Bütün noktaları topla!",how:"Pac-Man kendi hareket eder. Yön tuşlarıyla yönünü değiştir; hayaletlerden kaç ve noktaları topla.",type:"pac"},
+ {name:"Memory",desc:"Bütün eşleşen kartları bul!",how:"Kartlara dokun ve aynı iki resmi eşleştir.",type:"memory"},
+ {name:"Köstebek Yakala",desc:"20 köstebeği yakala!",how:"Beliren köstebeğe hızlıca dokun.",type:"mole"},
+ {name:"Flappy Bird",desc:"5 boruyu geç!",how:"Ekrana dokunarak kuşu yukarı uçur. Boşluk tuşu da çalışır.",type:"flappy"},
+ {name:"Dino",desc:"10 kaktüsün üzerinden atla!",how:"Boşluk tuşuna veya ZIPLA düğmesine bas.",type:"dino"},
+ {name:"Macera Dünyası",desc:"Platformları aş ve hedefe ulaş!",how:"Sağa-sola hareket et, zıpla ve bayrağa ulaş.",type:"platform"}
 ];
-let current=0,completed=new Set(),timer=null,gameState={};
-function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-function startSequence(){current=0;completed.clear();launchGame(0)}
-function launchGame(i){clearInterval(timer);current=i;show('gameScreen');document.getElementById('gameTitle').textContent='OYUN ZAMANI 🎮';document.getElementById('gameName').textContent=games[i].name;document.getElementById('gameDesc').textContent=games[i].how;document.getElementById('score').textContent='0';document.getElementById('progress').textContent=`Oyun ${i+1}/6`;document.getElementById('nextBtn').classList.add('hidden');document.getElementById('actionBtn').classList.add('hidden');document.getElementById('playArea').innerHTML='';({pac:initPac,memory:initMemory,mole:initMole,flappy:initFlappy,dino:initDino,platform:initPlatform})[games[i].type]();}
-function win(){if(completed.has(current))return;completed.add(current);clearInterval(timer);document.getElementById('score').textContent='Tamamlandı! 🎉';let b=document.getElementById('nextBtn');b.classList.remove('hidden');b.textContent=current===5?'SÜRPRİZE GEÇ 🎁':'SONRAKİ OYUN ➜';b.onclick=()=>current===5?(show('question')):launchGame(current+1);}
-function setScore(v){document.getElementById('score').textContent=v;}
-function initPac(){let area=document.getElementById('playArea');let cells=Array.from({length:25},(_,i)=>i);let player=12,wall=new Set([6,8,16,18]);let dots=new Set(cells.filter(i=>!wall.has(i)&&i!==player));area.innerHTML='<p>Yön tuşlarıyla hareket et. Telefonda aşağıdaki okları kullan.</p><div id="maze" style="display:grid;grid-template-columns:repeat(5,42px);gap:4px;justify-content:center"></div><div class="controls"><button onclick="pacMove(-5)">⬆️</button></div><div class="controls"><button onclick="pacMove(-1)">⬅️</button><button onclick="pacMove(5)">⬇️</button><button onclick="pacMove(1)">➡️</button></div>';window.pacMove=d=>{let n=player+d;if(n<0||n>24||(d===1&&player%5===4)||(d===-1&&player%5===0)||wall.has(n))return;player=n;dots.delete(n);draw();setScore(`${25-wall.size-dots.size}/${25-wall.size-1}`);if(!dots.size)win();};function draw(){document.getElementById('maze').innerHTML=cells.map(i=>`<div style="height:38px;border-radius:7px;background:${wall.has(i)?'#554b83':'#e9e3ff'};display:grid;place-items:center">${i===player?'🟡':dots.has(i)?'•':''}</div>`).join('');}draw();setScore(`0/${dots.size}`);window.onkeydown=e=>{if(e.key==='ArrowUp')pacMove(-5);if(e.key==='ArrowDown')pacMove(5);if(e.key==='ArrowLeft')pacMove(-1);if(e.key==='ArrowRight')pacMove(1)};}
-function initMemory(){let symbols=['🍓','🍋','🍇','🍉','🍒','🍍','🍓','🍋','🍇','🍉','🍒','🍍'].sort(()=>Math.random()-.5),first=null,lock=false,matches=0;let area=document.getElementById('playArea');area.innerHTML='<p>Birbirinin aynısı olan kartları bul.</p><div class="grid" id="cards"></div>';symbols.forEach((s,i)=>{let b=document.createElement('button');b.className='memory-card';b.textContent='?';b.onclick=()=>{if(lock||b.classList.contains('matched')||b===first)return;b.textContent=s;b.classList.add('open');if(!first){first=b;return}lock=true;if(first.textContent===s){first.classList.add('matched');b.classList.add('matched');first=null;lock=false;matches++;setScore(`${matches}/6`);if(matches===6)win();}else setTimeout(()=>{first.textContent='?';b.textContent='?';first.classList.remove('open');b.classList.remove('open');first=null;lock=false},650)};document.getElementById('cards').appendChild(b)});setScore('0/6');}
-function initMole(){let area=document.getElementById('playArea'),score=0,active=-1;area.innerHTML='<p>Yanan deliğe dokunarak köstebeği yakala!</p><div class="mole-grid" id="holes"></div>';let holes=document.getElementById('holes');for(let i=0;i<12;i++){let b=document.createElement('button');b.className='hole';b.textContent='🕳️';b.onclick=()=>{if(i===active){score++;setScore(`${score}/20`);if(score>=20)win();else appear();}};holes.appendChild(b)}function appear(){active=Math.floor(Math.random()*12);[...holes.children].forEach((b,i)=>b.textContent=i===active?'🐹':'🕳️')}appear();timer=setInterval(appear,850);setScore('0/20');}
-function canvasArea(id,w,h){let c=document.createElement('canvas');c.width=w;c.height=h;document.getElementById('playArea').appendChild(c);return [c,c.getContext('2d')];}
-function initFlappy(){let [c,x]=canvasArea('bird',320,220),y=100,vy=0,pipe=340,passed=0,alive=true;document.getElementById('playArea').insertAdjacentHTML('afterbegin','<p>Dokun veya boşluk tuşuna basarak uç!</p>');let flap=()=>{if(!alive)return;vy=-5};c.onclick=flap;window.onkeydown=e=>{if(e.code==='Space')flap()};function frame(){if(!alive)return;vy+=.28;y+=vy;pipe-=2.4;if(pipe< -35){pipe=340;passed++;setScore(`${passed}/10`);if(passed>=10){win();return}}x.clearRect(0,0,320,220);x.fillStyle='#62b7e8';x.fillRect(pipe,0,28,75);x.fillRect(pipe,145,28,75);x.font='25px sans-serif';x.fillText('🐤',48,y);if(y<0||y>205||(pipe<75&&pipe+28>48&&(y<75||y>145))){alive=false;x.fillStyle='#333';x.fillText('Tekrar dene: sayfayı yenile',50,115);return}requestAnimationFrame(frame)}setScore('0/10');frame();}
-function initDino(){let [c,x]=canvasArea('dino',340,180),dy=0,py=125,obs=340,score=0,alive=true;document.getElementById('playArea').insertAdjacentHTML('afterbegin','<p>Kaktüslerden zıplayarak kaç!</p>');let jump=()=>{if(py>=124)dy=-8};let btn=document.getElementById('actionBtn');btn.classList.remove('hidden');btn.textContent='ZIPLA';btn.onclick=jump;window.onkeydown=e=>{if(e.code==='Space')jump()};function frame(){if(!alive)return;dy+=.45;py+=dy;if(py>125){py=125;dy=0}obs-=3;if(obs< -20){obs=340;score++;setScore(`${score}/10`);if(score>=10){win();return}}x.clearRect(0,0,340,180);x.fillStyle='#7ac66b';x.fillRect(0,150,340,30);x.font='30px sans-serif';x.fillText('🦖',35,py+25);x.fillText('🌵',obs,150);if(obs<70&&obs>30&&py>100){alive=false;x.fillText('Kaybettin! Sayfayı yenileyip tekrar dene.',20,70);return}requestAnimationFrame(frame)}setScore('0/10');frame();}
-function initPlatform(){let [c,x]=canvasArea('platform',360,210),px=20,py=150,vx=0,vy=0,coins=0,goal=330,alive=true;document.getElementById('playArea').insertAdjacentHTML('afterbegin','<p>Alt tuşlarla hareket et. Altınları topla ve bayrağa ulaş!</p><div class="controls"><button id="left">◀</button><button id="jump">⬆ ZIPLA</button><button id="right">▶</button></div>');let keys={};function hold(id,k){let b=document.getElementById(id);b.onpointerdown=e=>{keys[k]=true;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>keys[k]=false}hold('left','l');hold('right','r');document.getElementById('jump').onclick=()=>{if(py>=149)vy=-8};window.onkeydown=e=>{if(e.key==='ArrowLeft')keys.l=true;if(e.key==='ArrowRight')keys.r=true;if(e.code==='Space'||e.key==='ArrowUp'){if(py>=149)vy=-8}};window.onkeyup=e=>{if(e.key==='ArrowLeft')keys.l=false;if(e.key==='ArrowRight')keys.r=false};function frame(){if(!alive)return;vx=(keys.l?-2.5:0)+(keys.r?2.5:0);px=Math.max(0,Math.min(338,px+vx));vy+=.4;py+=vy;if(py>150){py=150;vy=0}if(Math.abs(px-125)<12&&py>125){px=20;py=150}if(Math.abs(px-230)<12&&py>125){px=20;py=150}if(px>goal-10){win();return}x.clearRect(0,0,360,210);x.fillStyle='#6bc96c';x.fillRect(0,180,360,30);x.fillStyle='#a8794f';x.fillRect(105,135,55,10);x.fillRect(210,135,55,10);x.font='24px sans-serif';x.fillText('🪙',175,130);x.fillText('🚩',goal,175);x.fillText('🧑',px,py+25);requestAnimationFrame(frame)}setScore('Bayrağa ulaş!');frame();}
-function happy(){let a=document.getElementById('answer');a.innerHTML='<div class="big">🐱🎉</div><p>Harika! Mutlu olmana sevindim.</p><button onclick="show(\'reward\')">DEVAM ET</button>';}
-function notHappy(){document.getElementById('answer').innerHTML='<p>O zaman bir tur daha oynayalım! 😄</p><button onclick="showCatalog()">TEKRAR OYNA</button><button onclick="show(\'reward\')">DEVAM ET</button>';}
-function openGift(){document.getElementById('gift').textContent='🎊🎁🎊';document.getElementById('dateNote').classList.remove('hidden');document.getElementById('replayButton').classList.remove('hidden');}
-function showCatalog(){show('catalogScreen');document.getElementById('catalog').innerHTML=games.map((g,i)=>`<article><h3>${['🟡','🧠','🐹','🐤','🦖','🏁'][i]} ${g.name}</h3><p>${g.desc}</p><button onclick="launchGame(${i})">OYNA ▶</button></article>`).join('');}
-</script></body></html>
+let current=0,completed=new Set(),timer=null,ghostTimer=null,raf=null,gameState={},gameStartedAt=0,attemptStarted=false,catHistory=[],pacDotsRemaining=null,catalogMode=false,returnToCatalog=false;
+const $=id=>document.getElementById(id);
+function show(id){
+ const target=$(id);
+ if(!target)return false;
+ document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+ target.classList.remove('hidden');
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ return true;
+}
+window.show=show;
+function clearGame(){clearInterval(timer);clearInterval(ghostTimer);timer=null;ghostTimer=null;if(raf)cancelAnimationFrame(raf);raf=null;window.onkeydown=null;window.onkeyup=null;gameState={};}
+function startSequence(){
+ catalogMode=false;returnToCatalog=false;current=0;completed.clear();gameState={};pacDotsRemaining=null;
+ $('playArea').style.background='';
+ launchGame(0);
+}
+$('welcomeButton').addEventListener('click',()=>show('letter'));
+$('startGameButton').addEventListener('click',startSequence);
+function launchGame(i){
+ if(!Number.isInteger(i)||i<0||i>=games.length)return;
+ clearGame();current=i;show('gameScreen');
+ $('gameTitle').textContent='OYUN ZAMANI 🎮';$('gameName').textContent=games[i].name;
+ $('gameDesc').textContent=games[i].how;$('score').textContent='0';
+ $('progress').textContent=`Oyun ${i+1}/6`;
+ $('nextBtn').classList.add('hidden');$('retryBtn').classList.add('hidden');$('catalogBackBtn').classList.add('hidden');
+ $('actionBtn').classList.add('hidden');$('resultCard').classList.add('hidden');
+ $('playArea').innerHTML='';$('playArea').style.background='';gameStartedAt=Date.now();attemptStarted=true;
+ ({pac:initPac,memory:initMemory,mole:initMole,flappy:initFlappy,dino:initDino,platform:initPlatform})[games[i].type]();
+}
+function setScore(v){$('score').textContent=v}
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)]}
+const catReactions={
+ fast:[
+  {cat:'🐈💨',title:'Işık hızında!',messages:['Bu ne hız?! Daha gözümüzü kırpmadık!','Rekor mu kırdın sen?','Şimşek gibi geçtin!'],rarity:'NADİR'},
+  {cat:'😼⚡',title:'Turbo kedi!',messages:['Turbo modunu açmışsın!','Hızına yetişmek imkânsız!'],rarity:'ÇOK NADİR'},
+  {cat:'🚀🐱',title:'Galaktik hız!',messages:['Uzaya bile senden hızlı gidemez!','Bu performans efsanelik!'],rarity:'EFSANEVİ'}
+ ],
+ great:[
+  {cat:'😻🎉',title:'Muhteşem iş!',messages:['Pati pati tebrikler!','Harika oynadın, devamı gelsin!','Kediler bile seni alkışlıyor!'],rarity:'NORMAL'},
+  {cat:'🐱🏆',title:'Şampiyon!',messages:['Kupayı hak ettin!','Bugünün yıldızı sensin!'],rarity:'NADİR'},
+  {cat:'👑🐈',title:'Kedi kraliyet ailesi!',messages:['Bu başarıya taç yakışır!','Efsane oyuncu sahnede!'],rarity:'ÇOK NADİR'}
+ ],
+ close:[
+  {cat:'😹😳',title:'Son anda!',messages:['Az kalsın! Ama başardın!','Pati ucuyla kurtardın!','Kalp atışlarımız hızlandı!'],rarity:'NORMAL'},
+  {cat:'🙀💦',title:'Ayyy!',messages:['Bu biraz heyecanlıydı!','Kedi de şaşkınlıktan kaldı!'],rarity:'NADİR'}
+ ],
+ steady:[
+  {cat:'😺🌟',title:'Güzel iş!',messages:['Adım adım başarıya!','Sabır da bir süper güç!','Gayet iyi gidiyorsun!'],rarity:'NORMAL'},
+  {cat:'🐈📚',title:'Usta işi!',messages:['Dikkatli ve kararlı!','Küçük patiler, büyük başarılar!'],rarity:'NADİR'}
+ ]
+};
+function showCatReaction(seconds,scoreLabel){
+ const speedLimit={pac:35,memory:35,mole:25,flappy:30,dino:30,platform:35}[games[current].type];
+ let bucket=seconds<speedLimit?'fast':(games[current].type==='mole'||games[current].type==='flappy'||games[current].type==='dino')?'great':'steady';
+ if(bucket==='steady'&&seconds<speedLimit*1.35)bucket='great';
+ let pool=catReactions[bucket],choices=pool.filter(x=>!catHistory.includes(x.cat));
+ if(!choices.length){catHistory=[];choices=pool}
+ let chosen=rand(choices);catHistory.push(chosen.cat);if(catHistory.length>5)catHistory.shift();
+ // Ara sıra, başarılı tamamlamalarda farklı bir sürpriz tepki.
+ if(Math.random()<.13){chosen={cat:'🐾✨',title:'Pati sürprizi!',messages:['Bugünün minik sürprizi bu kedi!','Sana özel bir pati selamı!'],rarity:'ÖZEL'}}
+ $('catSticker').textContent=chosen.cat;$('catRarity').textContent=chosen.rarity;
+ $('catTitle').textContent=chosen.title;$('catMessage').textContent=rand(chosen.messages);
+ $('resultCard').classList.remove('hidden');
+}
+function renderOutcome(kind, heading, message){
+ const area=$('playArea');
+ area.innerHTML='';
+ const screen=document.createElement('div');screen.className='outcome-screen';screen.setAttribute('role','status');screen.setAttribute('aria-live','assertive');
+ const icon=document.createElement('div');icon.className='outcome-icon';icon.textContent=kind==='win'?'🎉':'🙀';
+ const title=document.createElement('h3');title.className='outcome-heading';title.textContent=heading;
+ const copy=document.createElement('p');copy.className='outcome-copy';copy.textContent=message;
+ screen.append(icon,title,copy);area.appendChild(screen);
+}
+function win(){
+ if(completed.has(current))return;
+ completed.add(current);clearGame();
+ let seconds=Math.max(1,Math.round((Date.now()-gameStartedAt)/1000));
+ setScore('Tamamlandı! 🎉');renderOutcome('win','OYUNU TAMAMLADIN!','Görevi başarıyla bitirdin. Tebrikler!');
+ showCatReaction(seconds);
+ $('retryBtn').classList.add('hidden');$('catalogBackBtn').classList.toggle('hidden',!returnToCatalog);$('catalogBackBtn').onclick=showCatalog;let b=$('nextBtn');b.classList.remove('hidden');
+ b.textContent=current===5?'SÜRPRİZE GEÇ 🎁':'SONRAKİ OYUN ➜';
+ b.onclick=()=>current===5?show('question'):launchGame(current+1);
+}
+function lose(message='Tekrar deneyebilirsin!'){
+ clearGame();$('score').textContent='Oyun bitti';
+ renderOutcome('lose','OYUN BİTTİ',message+' Tekrar deneyebilirsin!');
+ $('resultCard').classList.add('hidden');$('nextBtn').classList.add('hidden');
+ $('catalogBackBtn').classList.toggle('hidden',!returnToCatalog);$('catalogBackBtn').onclick=showCatalog;$('retryBtn').classList.remove('hidden');$('retryBtn').onclick=()=>launchGame(current);
+}
+function initPac(){
+ const area=$('playArea');
+ // Geniş, birbirine bağlı koridorlardan oluşan labirent.
+ const layout=[
+  '#################',
+  '#...............#',
+  '#.###.###.###.#.#',
+  '#.....#...#.....#',
+  '###.#.#.#.#.#.###',
+  '#...#.......#...#',
+  '#.#.###.#.###.#.#',
+  '#...............#',
+  '#.#.###.#.###.#.#',
+  '#...#.......#...#',
+  '###.#.#.#.#.#.###',
+  '#.....#...#.....#',
+  '#.###.###.###.#.#',
+  '#...............#',
+  '#################'
+ ];
+ const H=layout.length,W=layout[0].length;
+ const walls=new Set(),allDots=new Set();
+ layout.forEach((row,y)=>[...row].forEach((v,x)=>{const id=y*W+x;if(v==='#')walls.add(id);else allDots.add(id)}));
+ // Bu set yalnızca yeni oyun serisinde sıfırlanır; retry sırasında korunur.
+ if(!pacDotsRemaining)pacDotsRemaining=new Set(allDots);
+ const dots=pacDotsRemaining;
+ const start= W+1;
+ let player=start,dir=1,nextDir=1,mouthOpen=true;
+ let ghosts=[
+  {p:7*W+7,d:1,emoji:'👻'},
+  {p:7*W+9,d:-1,emoji:'👻'},
+  {p:5*W+8,d:W,emoji:'👾'}
+ ];
+ let alive=true,steps=0;
+ area.innerHTML=`
+  <p>Pac-Man otomatik ilerler. Oklarla yönünü değiştir; hayaletlerden kaç!</p>
+  <div style="background:#090d1c;border:2px solid #343b65;border-radius:14px;padding:7px;max-width:510px;margin:12px auto">
+   <div id="maze" style="display:grid;grid-template-columns:repeat(${W},minmax(0,1fr));gap:2px;width:100%"></div>
+  </div>
+  <div class="controls"><button id="pUp">⬆️</button></div>
+  <div class="controls"><button id="pLeft">⬅️</button><button id="pDown">⬇️</button><button id="pRight">➡️</button></div>
+  <p id="pacLives" style="font-weight:800;color:#f4d35e">❤️❤️❤️</p>
+ `;
+ $('playArea').style.background='#090d1c';
+ $('pUp').onclick=()=>nextDir=-W;$('pDown').onclick=()=>nextDir=W;
+ $('pLeft').onclick=()=>nextDir=-1;$('pRight').onclick=()=>nextDir=1;
+ window.onkeydown=e=>{const dirs={ArrowUp:-W,ArrowDown:W,ArrowLeft:-1,ArrowRight:1};if(dirs[e.key]!==undefined){e.preventDefault();nextDir=dirs[e.key]}};
+ function valid(pos,d){const n=pos+d;if(n<0||n>=W*H||walls.has(n))return false;if(d===1&&pos%W===W-1)return false;if(d===-1&&pos%W===0)return false;return true}
+ function draw(){
+  const maze=$('maze');if(!maze)return;
+  maze.innerHTML=Array.from({length:W*H},(_,i)=>{
+   const wall=walls.has(i),ghost=ghosts.find(g=>g.p===i);let content='';
+   if(i===player){
+    const rotation=dir===1?0:dir===-1?180:dir===-W?270:90;
+    content=`<div style="width:88%;height:88%;background:#ffdf27;border-radius:50%;clip-path:${mouthOpen?'polygon(0 0,100% 50%,0 100%,0 62%,38% 50%,0 38%)':'circle(50%)'};transform:rotate(${rotation}deg);filter:drop-shadow(0 0 5px #ffe66d)"></div>`;
+   }else if(ghost)content=`<span style="font-size:clamp(9px,2vw,17px)">${ghost.emoji}</span>`;
+   else if(dots.has(i))content='<span style="width:4px;height:4px;border-radius:50%;background:#fff5bd;box-shadow:0 0 5px #fff1a8"></span>';
+   return `<div style="aspect-ratio:1;min-width:0;background:${wall?'#303b83':'#090d1c'};border:${wall?'1px solid #6575d0':'1px solid #111a32'};border-radius:3px;display:grid;place-items:center">${content}</div>`;
+  }).join('');
+ }
+ function moveGhost(g){
+  // Koridor devriyesi: oyuncu konumuna göre yol bulmaz; kavşaklarda rastgele kol seçer.
+  const options=[-W,W,-1,1].filter(d=>valid(g.p,d));if(!options.length)return;
+  let choices=options.filter(d=>d!==-g.d);if(!choices.length)choices=options;
+  // Düz koridorda ilerle; kavşakta yön değiştirerek devriye gez.
+  const forward=choices.includes(g.d)?g.d:null;
+  const junction=choices.length>1;
+  const chosen=junction?(Math.random()<.72?rand(choices):forward||rand(choices)):(forward||choices[0]);
+  g.p+=chosen;g.d=chosen;
+ }
+ function collision(){
+  if(ghosts.some(g=>g.p===player)){
+   alive=false;clearInterval(timer);clearInterval(ghostTimer);timer=ghostTimer=null;
+   $('pacLives').textContent='💥 Bir hayalet yakaladı!';
+   lose('Bir hayalet sana çarptı! Topladığın noktalar kaydedildi. Tekrar denediğinde aynı labirentte devam edeceksin.');return true;
+  }
+  return false;
+ }
+ function playerTick(){
+  if(!alive)return;
+  if(valid(player,nextDir))dir=nextDir;
+  if(valid(player,dir)){player+=dir;dots.delete(player);steps++}
+  mouthOpen=!mouthOpen;
+  if(collision())return;
+  draw();setScore(`${allDots.size-dots.size}/${allDots.size} nokta`);
+  if(dots.size===0){alive=false;clearInterval(timer);clearInterval(ghostTimer);timer=ghostTimer=null;pacDotsRemaining=null;win()}
+ }
+ function ghostTick(){if(!alive)return;ghosts.forEach(moveGhost);if(collision())return;draw()}
+ draw();setScore(`${allDots.size-dots.size}/${allDots.size} nokta`);
+ timer=setInterval(playerTick,185);
+ ghostTimer=setInterval(ghostTick,430);
+}
+
+function initMemory(){
+ let symbols=['🍓','🍋','🍇','🍉','🍒','🍍','🥝','🍑','🍓','🍋','🍇','🍉','🍒','🍍','🥝','🍑'].sort(()=>Math.random()-.5),first=null,lock=false,matches=0,moves=0;
+ let area=$('playArea');area.innerHTML='<p>Birbirinin aynısı olan kartları bul.</p><div class="grid" id="cards"></div>';
+ symbols.forEach(s=>{let b=document.createElement('button');b.className='memory-card';b.textContent='?';b.onclick=()=>{
+  if(lock||b.classList.contains('matched')||b===first)return;b.textContent=s;b.classList.add('open');
+  if(!first){first=b;return}lock=true;moves++;
+  if(first.textContent===s){first.classList.add('matched');b.classList.add('matched');first=null;lock=false;matches++;setScore(`${matches}/8 eşleşme · ${moves} hamle`);if(matches===8)win()}
+  else{let old=first;setTimeout(()=>{old.textContent='?';b.textContent='?';old.classList.remove('open');b.classList.remove('open');first=null;lock=false},650)}
+ };$('cards').appendChild(b)});
+ setScore('0/8 eşleşme');
+}
+function initMole(){
+ let area=$('playArea'),score=0,active=-1;area.innerHTML='<p>Beliren köstebeğe hızlıca dokun!</p><div class="mole-grid" id="holes"></div>';
+ let holes=$('holes');for(let i=0;i<12;i++){let b=document.createElement('button');b.className='hole';b.textContent='🕳️';b.onclick=()=>{if(i===active){score++;setScore(`${score}/20`);if(score>=20)win();else appear()}};holes.appendChild(b)}
+ function appear(){active=Math.floor(Math.random()*12);[...holes.children].forEach((b,i)=>b.textContent=i===active?'🐹':'🕳️')}
+ appear();timer=setInterval(appear,750);setScore('0/20');
+}
+function canvasArea(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;$('playArea').appendChild(c);return [c,c.getContext('2d')]}
+function initFlappy(){
+ let [c,x]=canvasArea(340,220),y=105,vy=0,pipe=390,passed=0,alive=true,started=false;
+ const target=5,pipeW=34,gapTop=55,gapBottom=165;
+ $('playArea').insertAdjacentHTML('afterbegin','<p>Dokun veya boşluk tuşuna basarak uç! 5 boruyu geçmen yeterli.</p>');
+ const flap=()=>{if(!alive)return;started=true;vy=-4.8};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+ window.onkeydown=e=>{if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();flap()}};
+ function frame(){
+  if(!alive)return;
+  if(started){vy+=.24;y+=vy;pipe-=2.25}
+  if(pipe< -pipeW){pipe=390;passed++;setScore(`${passed}/${target}`);if(passed>=target){win();return}}
+  x.clearRect(0,0,340,220);
+  x.fillStyle='#62b7e8';x.fillRect(pipe,0,pipeW,gapTop);x.fillRect(pipe,gapBottom,pipeW,220-gapBottom);
+  // Kuşu sağa bakacak şekilde aynala; emoji zemine göre dik kalır.
+  x.save();x.translate(76,0);x.scale(-1,1);x.font='27px sans-serif';x.fillText('🐤',-48,y);x.restore();
+  // Çarpışma kutusu kuşun ekranda çizilen gerçek konumuna göre hesaplanır.
+  const birdLeft=98,birdRight=124,birdTop=y-25,birdBottom=y-3;
+  const pipeOverlaps=pipe<birdRight&&pipe+pipeW>birdLeft;
+  const hitsPipe=pipeOverlaps&&(birdTop<gapTop||birdBottom>gapBottom);
+  if(started&&(birdTop<0||birdBottom>220||hitsPipe)){alive=false;lose('Kuş bir boruya çarptı. Tekrar deneyebilirsin!');return}
+  if(!started){x.fillStyle='#244';x.font='14px sans-serif';x.fillText('Başlamak için dokun',105,205)}
+  raf=requestAnimationFrame(frame);
+ }
+ setScore(`0/${target}`);frame();
+}
+function initDino(){
+ let [c,x]=canvasArea(340,180),dy=0,py=125,obs=360,score=0,alive=true;
+ $('playArea').insertAdjacentHTML('afterbegin','<p>Kaktüslerden zıplayarak kaç!</p>');
+ const jump=()=>{if(py>=124)dy=-8};let btn=$('actionBtn');btn.classList.remove('hidden');btn.textContent='ZIPLA';btn.onclick=jump;
+ window.onkeydown=e=>{if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();jump()}};
+ function frame(){if(!alive)return;dy+=.45;py+=dy;if(py>125){py=125;dy=0}obs-=3;
+  if(obs< -25){obs=360;score++;setScore(`${score}/10`);if(score>=10){win();return}}
+  x.clearRect(0,0,340,180);x.fillStyle='#7ac66b';x.fillRect(0,150,340,30);
+  // Dinozorun yüzü sağa bakacak şekilde yatay aynalanır.
+  x.save();x.translate(92,0);x.scale(-1,1);x.font='30px sans-serif';x.fillText('🦖',-35,py+25);x.restore();
+  x.font='30px sans-serif';x.fillText('🌵',obs,150);
+  // Dinozor ve kaktüs için ekrandaki görsellerle hizalı çarpışma kutuları.
+  const dinoLeft=98,dinoRight=128,dinoTop=py-5,dinoBottom=py+23;
+  const cactusLeft=obs+4,cactusRight=obs+27,cactusTop=121,cactusBottom=150;
+  const horizontalHit=dinoLeft<cactusRight&&dinoRight>cactusLeft;
+  const verticalHit=dinoTop<cactusBottom&&dinoBottom>cactusTop;
+  if(horizontalHit&&verticalHit){alive=false;lose('Kaktüse çarptın. Tekrar deneyebilirsin!');return}
+  raf=requestAnimationFrame(frame);
+ }setScore('0/10');frame();
+}
+function initPlatform(){
+ const [c,x]=canvasArea(360,230);
+ let px=24,py=166,vx=0,vy=0,alive=true,keys={l:false,r:false},ground=190,onGround=true,coinTaken=false;
+ const playerW=20,playerH=26;
+ const platforms=[{x:92,y:155,w:66,h:10},{x:190,y:125,w:72,h:10},{x:278,y:155,w:48,h:10}];
+ const coin={x:222,y:95,r:9};
+ $('playArea').insertAdjacentHTML('afterbegin','<p>Sağa-sola ilerle, platformlara zıpla, altını topla ve bayrağa ulaş!</p><div class="controls"><button id="left">◀</button><button id="jump">⬆ ZIPLA</button><button id="right">▶</button></div>');
+ const left=$('left'),right=$('right'),jumpBtn=$('jump');
+ function bindHold(b,k){const down=e=>{e.preventDefault();keys[k]=true};const up=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
+ bindHold(left,'l');bindHold(right,'r');
+ const jump=()=>{if(onGround){vy=-9.2;onGround=false}};
+ jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();jump()});jumpBtn.onclick=jump;
+ window.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.key)||e.code==='Space')e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a')keys.l=true;if(e.key==='ArrowRight'||e.key==='d')keys.r=true;if(e.key==='ArrowUp'||e.code==='Space')jump()};
+ window.onkeyup=e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=false;if(e.key==='ArrowRight'||e.key==='d')keys.r=false};
+ c.style.touchAction='none';
+ function frame(){
+  if(!alive)return;
+  const oldBottom=py+playerH;
+  px=Math.max(0,Math.min(340-playerW,px+(keys.l?-2.8:0)+(keys.r?2.8:0)));
+  vy=Math.min(vy+.42,9);py+=vy;onGround=false;
+  if(py+playerH>=ground){py=ground-playerH;vy=0;onGround=true}
+  // Platform collision: only land when falling onto the upper surface.
+  for(const p of platforms){
+   const overlap=px+playerW>p.x&&px<p.x+p.w;
+   if(overlap&&vy>=0&&oldBottom<=p.y+3&&py+playerH>=p.y){py=p.y-playerH;vy=0;onGround=true}
+  }
+  // Coin pickup uses the player's bounding box, including jumps from below/above.
+  if(!coinTaken&&px<coin.x+coin.r&&px+playerW>coin.x-coin.r&&py<coin.y+coin.r&&py+playerH>coin.y-coin.r){coinTaken=true;setScore('Altın toplandı! Bayrağa ulaş!')}
+  if(px>=318&&coinTaken){win();return}
+  x.clearRect(0,0,360,230);
+  x.fillStyle='#9be7ff';x.fillRect(0,0,360,230);x.fillStyle='#70c66b';x.fillRect(0,ground,360,40);
+  x.fillStyle='#a8794f';platforms.forEach(p=>{x.fillRect(p.x,p.y,p.w,p.h);x.fillStyle='#6b472e';x.fillRect(p.x,p.y+p.h-2,p.w,2);x.fillStyle='#a8794f'});
+  if(!coinTaken){x.font='23px sans-serif';x.fillText('🪙',coin.x-11,coin.y+8)}
+  x.font='24px sans-serif';x.fillText('🚩',330,ground+2);
+  x.fillStyle='#e53935';x.fillRect(px,py,playerW,playerH);x.fillStyle='#fff';x.fillRect(px+12,py+6,4,4);
+  if(!coinTaken){x.fillStyle='#17324d';x.font='12px sans-serif';x.fillText('Altını topla!',145,18)}
+  raf=requestAnimationFrame(frame);
+ }
+ setScore('Altını topla, sonra bayrağa ulaş!');frame();
+}
+function happy(){$('answer').innerHTML='<div class="big">🐱🎉</div><p>Harika! Mutlu olmana sevindim.</p><button onclick="show(&quot;reward&quot;)">DEVAM ET</button>'}
+function notHappy(){$('answer').innerHTML='<p>O zaman bir tur daha oynayalım! 😄</p><button onclick="showCatalog()">TEKRAR OYNA</button><button onclick="show(&quot;reward&quot;)">DEVAM ET</button>'}
+function openGift(){$('gift').textContent='🎊🎁🎊';$('dateNote').classList.remove('hidden');$('replayButton').classList.remove('hidden')}
+async function copyCode(){
+ const code='KOD: sucukluyumurtaseverim';let status=$('copyStatus');
+ try{await navigator.clipboard.writeText(code);status.textContent='Kopyalandı! 💗'}
+ catch(e){let t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();status.textContent=ok?'Kopyalandı! 💗':'Kopyalama başarısız oldu; kodu basılı tutup kopyalayabilirsin.'}
+}
+function showCatalog(){catalogMode=true;returnToCatalog=true;clearGame();show('catalogScreen');$('catalog').innerHTML=games.map((g,i)=>`<article><h3>${['🟡','🧠','🐹','🐤','🦖','🏁'][i]} ${g.name}</h3><p>${g.desc}</p><button onclick="launchGame(${i})">OYNA ▶</button></article>`).join('')}
+
+// iOS Safari dâhil klasik tarayıcılarda dinamik/HTML içi çağrılar için açık dışa aktarım.
+Object.assign(window,{show,startSequence,launchGame,happy,notHappy,openGift,copyCode,showCatalog});
+</script>
+</body>
+</html>
